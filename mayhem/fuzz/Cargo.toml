@@ -1,0 +1,67 @@
+[package]
+name = "binrw-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+binrw = { path = "../../binrw" }
+
+# Keep this crate out of the upstream workspace.
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "seek"
+path = "fuzz_targets/seek.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "bufreader"
+path = "fuzz_targets/bufreader.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "take_seek"
+path = "fuzz_targets/take_seek.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "derive_struct"
+path = "fuzz_targets/derive_struct.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "derive_enum"
+path = "fuzz_targets/derive_enum.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "file_ptr"
+path = "fuzz_targets/file_ptr.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "strings_helpers"
+path = "fuzz_targets/strings_helpers.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "roundtrip"
+path = "fuzz_targets/roundtrip.rs"
+test = false
+doc = false

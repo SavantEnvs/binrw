@@ -1,0 +1,9 @@
+project: savantenvs/binrw
+target: bufreader
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bufreader/testsuite
+cmds:
+  - cmd: /mayhem/bufreader
+    libfuzzer: true
+    timeout: 5

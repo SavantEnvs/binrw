@@ -1,0 +1,9 @@
+project: savantenvs/binrw
+target: derive_enum
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/derive_enum/testsuite
+cmds:
+  - cmd: /mayhem/derive_enum
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,9 @@
+project: savantenvs/binrw
+target: take_seek
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/take_seek/testsuite
+cmds:
+  - cmd: /mayhem/take_seek
+    libfuzzer: true
+    timeout: 5

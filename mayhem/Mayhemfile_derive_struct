@@ -1,0 +1,9 @@
+project: savantenvs/binrw
+target: derive_struct
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/derive_struct/testsuite
+cmds:
+  - cmd: /mayhem/derive_struct
+    libfuzzer: true
+    timeout: 5
